@@ -3,19 +3,17 @@
 # Notion Context Hook for Claude Code
 # This script fetches content from Notion pages and provides it as context
 
-# Configuration
-NOTION_API_KEY="YOUR_NOTION_API_KEY_HERE"
-NOTION_VERSION="2022-06-28"
+# Load configuration from external file
+CONFIG_FILE="$HOME/.config/claude-code/notion-config.sh"
 
-# Array of Notion page IDs to fetch (add your page IDs here)
-# To find a page ID: open the page in Notion, the URL will be like:
-# https://www.notion.so/My-Page-Title-abc123def456...
-# The page ID is the last part (abc123def456...)
-PAGE_IDS=(
-    # "your-page-id-1"  # Page 1 name
-    # "your-page-id-2"  # Page 2 name
-    # "your-page-id-3"  # Page 3 name
-)
+if [ ! -f "$CONFIG_FILE" ]; then
+    echo "Error: Configuration file not found at $CONFIG_FILE"
+    echo "Please copy notion-config.example.sh to $CONFIG_FILE and configure it."
+    exit 1
+fi
+
+# Source the configuration
+source "$CONFIG_FILE"
 
 # Function to fetch a single Notion page
 fetch_notion_page() {

@@ -9,22 +9,18 @@ My personal Claude Code setup with Notion integration for auto-loading context a
 
 ## Setup
 
-### 1. Install the hook script
+### 1. Configure your Notion API key and pages
 
 ```bash
-# Create hooks directory if it doesn't exist
-mkdir -p ~/.config/claude-code/hooks
+# Copy the example configuration file
+cp notion-config.example.sh ~/.config/claude-code/notion-config.sh
 
-# Copy the hook script
-cp hooks/notion-context.sh ~/.config/claude-code/hooks/
-
-# Make it executable
-chmod +x ~/.config/claude-code/hooks/notion-context.sh
+# Edit the configuration file
+# Add your Notion API key and page IDs
+nano ~/.config/claude-code/notion-config.sh
 ```
 
-### 2. Configure your Notion API key and pages
-
-Edit `~/.config/claude-code/hooks/notion-context.sh`:
+Edit `~/.config/claude-code/notion-config.sh`:
 
 ```bash
 # Add your Notion API key
@@ -38,10 +34,28 @@ PAGE_IDS=(
 )
 ```
 
+**To get a Notion API key:**
+- Go to https://www.notion.so/my-integrations
+- Create a new integration and copy the API key
+- Share your Notion pages with the integration
+
 **To find a Notion page ID:**
 - Open the page in Notion
 - The URL will look like: `https://www.notion.so/Page-Title-abc123def456...`
 - The page ID is the last part: `abc123def456...`
+
+### 2. Install the hook script
+
+```bash
+# Create hooks directory if it doesn't exist
+mkdir -p ~/.config/claude-code/hooks
+
+# Copy the hook script
+cp hooks/notion-context.sh ~/.config/claude-code/hooks/
+
+# Make it executable
+chmod +x ~/.config/claude-code/hooks/notion-context.sh
+```
 
 ### 3. Install the SessionStart hook
 
@@ -122,15 +136,24 @@ Use the `/load-context` command:
 ```
 .
 ├── README.md
+├── .gitignore
 ├── settings.json                # .claude/settings.json config
+├── notion-config.example.sh     # Example config (copy to ~/.config/claude-code/notion-config.sh)
 ├── hooks/
 │   └── notion-context.sh        # SessionStart hook script
 └── commands/
     └── load-context.md          # /load-context command
 ```
 
+## Security
+
+- Your Notion API key and page IDs are stored in `~/.config/claude-code/notion-config.sh`
+- This file is **not** tracked in git (see `.gitignore`)
+- Keep your `notion-config.sh` file secure and don't share it publicly
+- The hook script sources this config file at runtime
+
 ## Notes
 
 - The hook runs silently - you won't see terminal output, but Claude will have the context
-- API credentials in the hook script should be kept secure
 - The marker file prevents reloading context multiple times in one session
+- Make sure your Notion integration has access to the pages you want to load
