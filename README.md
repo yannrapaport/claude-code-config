@@ -44,17 +44,19 @@ PAGE_IDS=(
 - The URL will look like: `https://www.notion.so/Page-Title-abc123def456...`
 - The page ID is the last part: `abc123def456...`
 
-### 2. Install the hook script
+### 2. Install the hook script and library
 
 ```bash
 # Create hooks directory if it doesn't exist
 mkdir -p ~/.config/claude-code/hooks
 
-# Copy the hook script
+# Copy the hook script and library
 cp hooks/notion-context.sh ~/.config/claude-code/hooks/
+cp hooks/notion-lib.sh ~/.config/claude-code/hooks/
 
-# Make it executable
+# Make them executable
 chmod +x ~/.config/claude-code/hooks/notion-context.sh
+chmod +x ~/.config/claude-code/hooks/notion-lib.sh
 ```
 
 ### 3. Install the SessionStart hook
@@ -140,7 +142,8 @@ Use the `/load-context` command:
 ├── settings.json                # .claude/settings.json config
 ├── notion-config.example.sh     # Example config (copy to ~/.config/claude-code/notion-config.sh)
 ├── hooks/
-│   └── notion-context.sh        # SessionStart hook script
+│   ├── notion-context.sh        # SessionStart hook script
+│   └── notion-lib.sh            # Shared Notion API functions
 └── commands/
     └── load-context.md          # /load-context command
 ```

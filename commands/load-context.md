@@ -22,7 +22,12 @@ Load additional context for this conversation from one of these sources:
      - Otherwise treat it as pasted content
 
 2. **Fetch the content:**
-   - **For Notion:** Use the API with the key from `~/.config/claude-code/hooks/notion-context.sh`
+   - **For Notion:**
+     - Extract the page ID from the URL (the last 32 hex characters before any `?` parameter)
+     - Remove hyphens: `page_id=$(echo "$page_id" | tr -d '-')`
+     - Load configuration: `source ~/.config/claude-code/notion-config.sh`
+     - Load library: `source ~/.config/claude-code/hooks/notion-lib.sh`
+     - Fetch content: `fetch_notion_blocks "$page_id"`
    - **For local files:** Use the Read tool
    - **For pasted content:** Use it directly
 
